@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(RapTune VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
+FetchContent_Declare(stb GIT_REPOSITORY https://github.com/nothings/stb.git GIT_TAG 6b5799bae8a1fe3792691ef4b72ae26434c3e799)
+FetchContent_MakeAvailable(JUCE stb)
+juce_add_plugin(RapTune PRODUCT_NAME "Knuspivocal" COMPANY_NAME "HomeStudio"
+    PLUGIN_MANUFACTURER_CODE Hmst PLUGIN_CODE Rptn FORMATS VST3)
+target_sources(RapTune PRIVATE Plugin.cpp)
+target_include_directories(RapTune PRIVATE ${stb_SOURCE_DIR})
+target_compile_definitions(RapTune PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(RapTune PRIVATE juce::juce_audio_utils PUBLIC juce::juce_recommended_config_flags)
